@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<!-- saved from url=(0070)file:///Users/matthewanderson/Downloads/signal_report_wireframe_1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNAL Report — Wireframe &amp; Developer Brief</title>
+<link href="./index_files/css2" rel="stylesheet">
+<script src="./index_files/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#111111;--ink-mid:#444444;--ink-soft:#777777;
+  --yellow:#F0C040;--yellow-dark:#D4A82E;
+  --off-white:#F7F6F0;--white:#FFFFFF;
+  --border:rgba(17,17,17,0.12);--border-strong:rgba(17,17,17,0.25);
+  --serif:'Instrument Serif',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+  --tier-5:#2D7D46;--tier-4:#4A90D9;--tier-3:#F0C040;--tier-2:#D97B3A;--tier-1:#E8473F;
+  --annotation:#4A90D9;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:#EDEDEA;color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ANNOTATION SYSTEM */
+.anno{display:inline-flex;align-items:center;gap:6px;background:#E8F3FB;border:1px solid #B5D4F4;color:#0C447C;font-size:11px;font-weight:500;padding:3px 8px;border-radius:3px;letter-spacing:.03em;vertical-align:middle;margin-left:8px}
+.anno-block{background:#E8F3FB;border:1px solid #B5D4F4;border-left:3px solid var(--annotation);padding:10px 14px;font-size:12px;color:#0C447C;line-height:1.5;border-radius:0 3px 3px 0;margin-top:8px}
+.anno-block strong{font-weight:500;display:block;margin-bottom:3px}
+.section-divider{border:none;border-top:2px dashed #B5D4F4;margin:2.5rem 0;position:relative}
+.section-divider::after{content:attr(data-label);position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#EDEDEA;padding:0 12px;font-size:11px;font-weight:500;color:var(--annotation);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+
+/* LAYOUT */
+.page{max-width:900px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.brief-header{background:var(--ink);color:var(--white);padding:1.5rem 2rem;border-radius:6px;margin-bottom:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.brief-title{font-family:var(--serif);font-size:1.4rem;color:var(--white)}
+.brief-meta{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.7}
+.brief-badge{background:var(--yellow);color:var(--ink);font-size:11px;font-weight:500;padding:4px 10px;border-radius:3px;letter-spacing:.05em}
+
+/* REPORT CHROME */
+.report-nav{background:rgba(255,255,255,0.97);border-bottom:1px solid var(--border);padding:.875rem 2rem;display:flex;align-items:center;justify-content:space-between;border-radius:6px 6px 0 0}
+.report-logo{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.report-logo span{color:var(--yellow-dark)}
+.report-wrap{background:var(--white);border:1px solid var(--border);border-radius:0 0 6px 6px;overflow:hidden}
+
+/* HERO BAND */
+.report-hero{background:var(--ink);padding:3rem 2.5rem;display:grid;grid-template-columns:1fr auto;gap:2.5rem;align-items:start}
+.report-hero-left{}
+.agency-name{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:.5rem}
+.report-title{font-family:var(--serif);font-size:2rem;color:var(--white);line-height:1.15;margin-bottom:1rem}
+.report-title em{font-style:italic;color:var(--yellow)}
+.report-meta-row{display:flex;gap:1.5rem;flex-wrap:wrap}
+.report-meta-item{font-size:12px;color:rgba(255,255,255,0.4)}
+.report-meta-item strong{color:rgba(255,255,255,0.75);display:block;font-size:13px;margin-bottom:2px}
+.score-display{text-align:center;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);padding:1.75rem 2rem;border-radius:4px;min-width:180px}
+.score-num{font-family:var(--serif);font-size:4rem;color:var(--yellow);line-height:1;margin-bottom:.25rem}
+.score-tier{font-size:12px;font-weight:500;color:var(--yellow);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem}
+.score-label{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.4;max-width:140px}
+.path-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(240,192,64,0.15);border:1px solid rgba(240,192,64,0.3);color:var(--yellow);font-size:11px;font-weight:500;padding:4px 10px;border-radius:3px;margin-top:1rem;letter-spacing:.04em}
+
+/* SECTION WRAPPER */
+.report-section{padding:2.5rem}
+.report-section+.report-section{border-top:1px solid var(--border)}
+.section-eyebrow{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow-dark);margin-bottom:.625rem}
+.section-heading{font-family:var(--serif);font-size:1.5rem;color:var(--ink);margin-bottom:1rem;line-height:1.2}
+.section-intro{font-size:14px;color:var(--ink-mid);line-height:1.7;max-width:600px;margin-bottom:1.75rem}
+
+/* CHART TOGGLE */
+.chart-toggle{display:flex;gap:8px;margin-bottom:1.5rem}
+.toggle-btn{font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--border-strong);border-radius:3px;cursor:pointer;background:var(--white);color:var(--ink-mid);transition:all .15s}
+.toggle-btn.active{background:var(--ink);color:var(--white);border-color:var(--ink)}
+
+/* CHART PANELS */
+.chart-panel{display:none}
+.chart-panel.visible{display:block}
+.chart-area{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.radar-wrap{position:relative;width:100%;max-width:340px;margin:0 auto}
+.bars-wrap{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.bar-row{display:flex;flex-direction:column;gap:4px}
+.bar-label-row{display:flex;align-items:center;justify-content:space-between}
+.bar-domain{font-size:13px;font-weight:500;color:var(--ink)}
+.bar-score-val{font-size:13px;font-weight:500;color:var(--ink)}
+.bar-track{height:8px;background:var(--off-white);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;background:var(--yellow)}
+.bar-fill.low{background:#E8473F}
+.bar-fill.mid-low{background:#D97B3A}
+.bar-fill.mid{background:var(--yellow)}
+.bar-fill.good{background:#4A90D9}
+.bar-fill.high{background:#2D7D46}
+.bar-tier{font-size:11px;color:var(--ink-soft)}
+
+/* DOMAIN CARDS */
+.domains-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.domain-card{border:1px solid var(--border);border-radius:4px;padding:1.25rem;border-top:3px solid var(--border)}
+.domain-card.score-low{border-top-color:#E8473F}
+.domain-card.score-mid-low{border-top-color:#D97B3A}
+.domain-card.score-mid{border-top-color:var(--yellow)}
+.domain-card.score-good{border-top-color:#4A90D9}
+.domain-card.score-high{border-top-color:#2D7D46}
+.domain-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.625rem;gap:.5rem}
+.domain-num-name{display:flex;flex-direction:column;gap:2px}
+.domain-num{font-size:10px;font-weight:500;color:var(--yellow-dark);letter-spacing:.06em}
+.domain-name{font-size:14px;font-weight:500;color:var(--ink)}
+.domain-score-block{text-align:right;flex-shrink:0}
+.domain-score{font-family:var(--serif);font-size:1.75rem;color:var(--ink);line-height:1}
+.domain-tier-label{font-size:10px;color:var(--ink-soft);margin-top:2px}
+.domain-body{font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:.875rem}
+.inconsistency-flag{display:flex;align-items:flex-start;gap:8px;background:#FFF8F0;border:1px solid #F5C4B3;border-left:3px solid #D85A30;padding:8px 10px;border-radius:0 3px 3px 0;font-size:12px;color:#712B13;line-height:1.5}
+.flag-icon{width:14px;height:14px;min-width:14px;background:#D85A30;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.flag-icon::after{content:'!';font-size:9px;font-weight:700;color:#fff}
+
+/* PRIORITIES */
+.priorities-list{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem}
+.priority-item{display:grid;grid-template-columns:auto 1fr;gap:1rem;padding:1.25rem;border:1px solid var(--border);border-radius:4px}
+.priority-num{font-family:var(--serif);font-size:2rem;color:var(--border-strong);line-height:1;padding-top:2px}
+.priority-content{}
+.priority-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:.375rem}
+.priority-what{font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:.5rem}
+.priority-tags{display:flex;gap:6px;flex-wrap:wrap}
+.ptag{font-size:11px;font-weight:500;padding:3px 8px;border-radius:3px}
+.ptag-why{background:#F7F6F0;color:var(--ink-mid)}
+.ptag-dir{background:#111;color:#fff}
+
+/* STRENGTHS */
+.strengths-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.strength-card{background:var(--off-white);padding:1.25rem;border-radius:4px;border:1px solid var(--border)}
+.strength-icon{width:28px;height:28px;background:var(--yellow);border-radius:3px;margin-bottom:.75rem}
+.strength-title{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:.375rem}
+.strength-body{font-size:12px;color:var(--ink-soft);line-height:1.55}
+
+/* CTA BAND */
+.cta-band{background:var(--ink);padding:2.5rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+.cta-label{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:.5rem}
+.cta-heading{font-family:var(--serif);font-size:1.4rem;color:var(--white);margin-bottom:.5rem;line-height:1.2}
+.cta-sub{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.6;max-width:440px}
+.cta-btn{background:var(--yellow);color:var(--ink);font-size:14px;font-weight:600;padding:.875rem 1.75rem;border-radius:3px;white-space:nowrap;text-decoration:none;display:inline-block}
+
+/* UPGRADE BANNER */
+.upgrade-banner{background:#F0F7FF;border:1px solid #B5D4F4;border-top:3px solid #378ADD;padding:1.5rem 2.5rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center}
+.upgrade-text{}
+.upgrade-heading{font-size:14px;font-weight:500;color:#0C447C;margin-bottom:.375rem}
+.upgrade-body{font-size:13px;color:#185FA5;line-height:1.55}
+.upgrade-btn{background:#111;color:#fff;font-size:13px;font-weight:500;padding:.625rem 1.25rem;border-radius:3px;white-space:nowrap;text-decoration:none;display:inline-block}
+
+/* TIER LEGEND */
+.tier-legend{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.tier-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-mid)}
+.tier-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+@media(max-width:680px){
+  .report-hero{grid-template-columns:1fr}
+  .chart-area{grid-template-columns:1fr}
+  .domains-grid{grid-template-columns:1fr}
+  .strengths-grid{grid-template-columns:1fr 1fr}
+  .cta-band{grid-template-columns:1fr}
+  .upgrade-banner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<!-- BRIEF HEADER -->
+<div class="brief-header">
+  <div>
+    <div class="brief-title">SIGNAL Report — Wireframe &amp; Developer Brief</div>
+    <div class="brief-meta" style="margin-top:.5rem">Team Uncommon &nbsp;·&nbsp; Full Diagnostic output &nbsp;·&nbsp; v1.0 wireframe<br>For leadership review and designer/developer handoff</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+    <span class="brief-badge">WIREFRAME</span>
+    <span style="font-size:11px;color:rgba(255,255,255,0.4)">All scores are placeholder data</span>
+  </div>
+</div>
+
+<div class="anno-block" style="margin-bottom:2rem">
+  <strong>How to read this document</strong>
+  Blue annotation boxes like this one appear throughout the page to explain design decisions, content rules, and developer notes. They are not part of the final report — they disappear in production. All scores, agency names, and copy shown here are placeholder examples to illustrate how the live AI-generated content will slot in.
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<hr class="section-divider" data-label="Section 1 — Report page begins">
+
+<!-- REPORT CHROME -->
+<div class="report-nav">
+  <div class="report-logo">Team <span>Uncommon</span> &nbsp;·&nbsp; <span style="color:var(--ink-soft);font-weight:400;letter-spacing:0">SIGNAL Growth Diagnostic</span></div>
+  <div style="font-size:12px;color:var(--ink-soft)">Agency X &nbsp;·&nbsp; March 2026</div>
+</div>
+
+<div class="report-wrap">
+
+  <!-- HERO BAND -->
+  <div class="report-hero">
+    <div class="report-hero-left">
+      <div class="agency-name">Your SIGNAL Report</div>
+      <div class="report-title">Agency X — <em>here's where you stand.</em></div>
+      <div class="report-meta-row">
+        <div class="report-meta-item"><strong>Assessment date</strong>March 28, 2026</div>
+        <div class="report-meta-item"><strong>Agency size</strong>11–25 employees</div>
+        <div class="report-meta-item"><strong>Path taken</strong>Full Diagnostic</div>
+        <div class="report-meta-item"><strong>Questions answered</strong>34 of 34</div>
+      </div>
+      <div class="path-badge">Full Diagnostic &nbsp;·&nbsp; 34 questions</div>
+    </div>
+    <div class="score-display">
+      <div class="score-num">46</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-bottom:.375rem">out of 100</div>
+      <div class="score-tier">Getting There</div>
+      <div class="score-label">You're keeping pace with the average independent agency. The problem: average is not a growth strategy.</div>
+    </div>
+  </div>
+
+  <div class="anno-block" style="margin:0;border-radius:0;border-left:none;border-right:none;border-top:none">
+    <strong>Hero band — developer notes</strong>
+    Dark band, always full-width. Left side: agency name pulled from QS1, report title is AI-generated using agency name + a brief framing phrase. Meta row pulls from setup fields. Right side: composite score (large), tier label, and tier descriptor pulled from scoring tiers table. Path badge reflects which path was taken. Score number animates in on page load (count-up from 0, ~1.2s).
+  </div>
+
+  <!-- ─── SECTION A: COMPOSITE SCORE & VISUALIZATION ─── -->
+  <div class="report-section">
+    <div class="section-eyebrow">Your score</div>
+    <div class="section-heading">How you scored across the six domains</div>
+    <div class="section-intro">This is a visual representation of your growth readiness across all six areas. The chart gives you an at-a-glance read on where your agency is strongest — and where the gaps are largest.</div>
+
+    <div class="tier-legend">
+      <div class="tier-item"><div class="tier-dot" style="background:var(--tier-5)"></div>Truly Uncommon (85–100)</div>
+      <div class="tier-item"><div class="tier-dot" style="background:var(--tier-4)"></div>Slightly Ahead (70–84)</div>
+      <div class="tier-item"><div class="tier-dot" style="background:var(--tier-3)"></div>Getting There (50–69)</div>
+      <div class="tier-item"><div class="tier-dot" style="background:var(--tier-2)"></div>Optimizations Needed (30–49)</div>
+      <div class="tier-item"><div class="tier-dot" style="background:var(--tier-1)"></div>Below Standard (0–29)</div>
+    </div>
+
+    <div class="chart-toggle">
+      <button class="toggle-btn active" onclick="showChart(&#39;radar&#39;,this)">Radar view</button>
+      <button class="toggle-btn" onclick="showChart(&#39;bars&#39;,this)">Bar view</button>
+    </div>
+
+    <div class="chart-panel visible" id="panel-radar">
+      <div class="chart-area">
+        <div class="radar-wrap">
+          <canvas id="radarChart" width="680" height="680" style="display: block; box-sizing: border-box; height: 340px; width: 340px;"></canvas>
+        </div>
+        <div>
+          <div class="bars-wrap">
+            <div class="bar-row">
+              <div class="bar-label-row"><span class="bar-domain">Positioning &amp; Differentiation</span><span class="bar-score-val">38</span></div>
+              <div class="bar-track"><div class="bar-fill mid-low" style="width:38%"></div></div>
+              <div class="bar-tier">Optimizations Needed &nbsp;·&nbsp; Weight: 30%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-row"><span class="bar-domain">Growth Strategy &amp; Infrastructure</span><span class="bar-score-val">13</span></div>
+              <div class="bar-track"><div class="bar-fill low" style="width:13%"></div></div>
+              <div class="bar-tier">Below Standard &nbsp;·&nbsp; Weight: 14%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-row"><span class="bar-domain">New Business Performance</span><span class="bar-score-val">52</span></div>
+              <div class="bar-track"><div class="bar-fill mid" style="width:52%"></div></div>
+              <div class="bar-tier">Getting There &nbsp;·&nbsp; Weight: 14%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-row"><span class="bar-domain">Financial Health &amp; Revenue</span><span class="bar-score-val">61</span></div>
+              <div class="bar-track"><div class="bar-fill mid" style="width:61%"></div></div>
+              <div class="bar-tier">Getting There &nbsp;·&nbsp; Weight: 14%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-row"><span class="bar-domain">External Presence &amp; Thought Leadership</span><span class="bar-score-val">44</span></div>
+              <div class="bar-track"><div class="bar-fill mid-low" style="width:44%"></div></div>
+              <div class="bar-tier">Optimizations Needed &nbsp;·&nbsp; Weight: 14%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-row"><span class="bar-domain">Team &amp; Organizational Health</span><span class="bar-score-val">75</span></div>
+              <div class="bar-track"><div class="bar-fill good" style="width:75%"></div></div>
+              <div class="bar-tier">Slightly Ahead of the Pack &nbsp;·&nbsp; Weight: 14%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-panel" id="panel-bars">
+      <div class="bars-wrap">
+        <div class="bar-row">
+          <div class="bar-label-row"><span class="bar-domain">Positioning &amp; Differentiation</span><span class="bar-score-val">38 / 100</span></div>
+          <div class="bar-track" style="height:12px"><div class="bar-fill mid-low" style="width:38%;height:100%"></div></div>
+          <div class="bar-tier">Optimizations Needed &nbsp;·&nbsp; Weight: 30%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-row"><span class="bar-domain">Growth Strategy &amp; Infrastructure</span><span class="bar-score-val">13 / 100</span></div>
+          <div class="bar-track" style="height:12px"><div class="bar-fill low" style="width:13%;height:100%"></div></div>
+          <div class="bar-tier">Below Standard &nbsp;·&nbsp; Weight: 14%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-row"><span class="bar-domain">New Business Performance</span><span class="bar-score-val">52 / 100</span></div>
+          <div class="bar-track" style="height:12px"><div class="bar-fill mid" style="width:52%;height:100%"></div></div>
+          <div class="bar-tier">Getting There &nbsp;·&nbsp; Weight: 14%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-row"><span class="bar-domain">Financial Health &amp; Revenue Trajectory</span><span class="bar-score-val">61 / 100</span></div>
+          <div class="bar-track" style="height:12px"><div class="bar-fill mid" style="width:61%;height:100%"></div></div>
+          <div class="bar-tier">Getting There &nbsp;·&nbsp; Weight: 14%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-row"><span class="bar-domain">External Presence &amp; Thought Leadership</span><span class="bar-score-val">44 / 100</span></div>
+          <div class="bar-track" style="height:12px"><div class="bar-fill mid-low" style="width:44%;height:100%"></div></div>
+          <div class="bar-tier">Optimizations Needed &nbsp;·&nbsp; Weight: 14%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-row"><span class="bar-domain">Team &amp; Organizational Health</span><span class="bar-score-val">75 / 100</span></div>
+          <div class="bar-track" style="height:12px"><div class="bar-fill good" style="width:75%;height:100%"></div></div>
+          <div class="bar-tier">Slightly Ahead of the Pack &nbsp;·&nbsp; Weight: 14%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="anno-block" style="margin-top:1.5rem">
+      <strong>Chart — developer notes</strong>
+      Both chart types display the same data. Toggle is user-controlled and defaults to radar. Bar view may be more readable on mobile — consider defaulting to bars below 480px viewport width. Bar fill colors map to the five scoring tiers (red / orange / yellow / blue / green). Domain scores are weighted in the composite but displayed as raw 0–100 domain scores here — do not apply weighting to individual bar widths. Radar chart uses Chart.js. Both views should animate in on load.
+    </div>
+  </div>
+
+  <!-- ─── SECTION B: DOMAIN BREAKDOWN ─── -->
+  <div class="report-section">
+    <div class="section-eyebrow">Domain breakdown</div>
+    <div class="section-heading">Where you're strong — and where the gaps are.</div>
+    <div class="section-intro">Each domain is scored independently, then weighted to produce your composite. The interpretation below is generated from your specific answers — not a template.</div>
+
+    <div class="domains-grid">
+
+      <div class="domain-card score-mid-low">
+        <div class="domain-header">
+          <div class="domain-num-name">
+            <span class="domain-num">01 &nbsp;·&nbsp; 30% weight</span>
+            <span class="domain-name">Positioning &amp; Differentiation</span>
+          </div>
+          <div class="domain-score-block">
+            <div class="domain-score">38</div>
+            <div class="domain-tier-label">Optimizations Needed</div>
+          </div>
+        </div>
+        <div class="domain-body">Your positioning describes what you do, but it doesn't yet communicate why a client should choose you over anyone else. The language on your website leans toward services rather than the specific problems you solve — and your case studies lead with process rather than outcomes. This is the highest-leverage area in your entire diagnostic.</div>
+        <div class="inconsistency-flag">
+          <div class="flag-icon"></div>
+          <div>Your self-assessment rated positioning confidence at 4/5 — but your website scored 31 on our positioning signal analysis. That gap matters.</div>
+        </div>
+      </div>
+
+      <div class="domain-card score-low">
+        <div class="domain-header">
+          <div class="domain-num-name">
+            <span class="domain-num">02 &nbsp;·&nbsp; 14% weight</span>
+            <span class="domain-name">Growth Strategy &amp; Infrastructure</span>
+          </div>
+          <div class="domain-score-block">
+            <div class="domain-score">13</div>
+            <div class="domain-tier-label">Below Standard</div>
+          </div>
+        </div>
+        <div class="domain-body">There is little to no coherent growth infrastructure in place. No documented plan, no active CRM, and growth channels are largely limited to personal networks and ad hoc outreach. The absence of a system here is the primary reason opportunities are being missed — not lack of talent or relationships.</div>
+      </div>
+
+      <div class="domain-card score-mid">
+        <div class="domain-header">
+          <div class="domain-num-name">
+            <span class="domain-num">03 &nbsp;·&nbsp; 14% weight</span>
+            <span class="domain-name">New Business Performance</span>
+          </div>
+          <div class="domain-score-block">
+            <div class="domain-score">52</div>
+            <div class="domain-tier-label">Getting There</div>
+          </div>
+        </div>
+        <div class="domain-body">Your win rate of 31% is competitive and suggests your pitch approach has real strengths. Pipeline volume is the limiting factor — 2–3 opportunities per month is not enough to hit ambitious growth targets, even at this conversion rate. The priority is generating more at-bats, not improving the swing.</div>
+      </div>
+
+      <div class="domain-card score-mid">
+        <div class="domain-header">
+          <div class="domain-num-name">
+            <span class="domain-num">04 &nbsp;·&nbsp; 14% weight</span>
+            <span class="domain-name">Financial Health &amp; Revenue Trajectory</span>
+          </div>
+          <div class="domain-score-block">
+            <div class="domain-score">61</div>
+            <div class="domain-tier-label">Getting There</div>
+          </div>
+        </div>
+        <div class="domain-body">Revenue metrics are stable and show modest growth. Financial visibility is reasonable at 90 days. The main risk flag is client concentration — with more than 50% of revenue from three clients, a single relationship change would have significant impact. Organic growth from existing clients is underdeveloped relative to your relationship quality.</div>
+      </div>
+
+      <div class="domain-card score-mid-low">
+        <div class="domain-header">
+          <div class="domain-num-name">
+            <span class="domain-num">05 &nbsp;·&nbsp; 14% weight</span>
+            <span class="domain-name">External Presence &amp; Thought Leadership</span>
+          </div>
+          <div class="domain-score-block">
+            <div class="domain-score">44</div>
+            <div class="domain-tier-label">Optimizations Needed</div>
+          </div>
+        </div>
+        <div class="domain-body">Content exists but it isn't yet doing strategic work. Posting is inconsistent and the themes don't reinforce a specific expertise or POV. The opportunity here is significant — your agency has a clear point of view, but it's not showing up in your public voice in a way that would attract the right clients.</div>
+        <div class="inconsistency-flag">
+          <div class="flag-icon"></div>
+          <div>You indicated active thought leadership, but LinkedIn shows fewer than 2 posts per month over the last 30 days.</div>
+        </div>
+      </div>
+
+      <div class="domain-card score-good">
+        <div class="domain-header">
+          <div class="domain-num-name">
+            <span class="domain-num">06 &nbsp;·&nbsp; 14% weight</span>
+            <span class="domain-name">Team &amp; Organizational Health</span>
+          </div>
+          <div class="domain-score-block">
+            <div class="domain-score">75</div>
+            <div class="domain-tier-label">Slightly Ahead of the Pack</div>
+          </div>
+        </div>
+        <div class="domain-body">Strong people operations are in place. Retention is high, the team has real capacity to absorb new business, and there's a genuine growth mindset across the organization. This is a genuine asset — and it means the agency has the foundation to execute on a growth strategy once one is in place.</div>
+      </div>
+
+    </div>
+
+    <div class="anno-block" style="margin-top:1.5rem">
+      <strong>Domain cards — developer notes</strong>
+      Six cards in a 2-column grid (1-column on mobile). Top border color maps to the tier color system. Domain score and tier label are calculated values. Body copy is AI-generated from Prompt D — 2–3 sentences specific to this agency's answers, not a template. Inconsistency flags appear only when the scoring engine has detected a gap between self-report and AI scrape signal. They are pre-populated from the inconsistency detection rules in Section 5.3 of the spec. Flag styling: orange/amber, left border accent, exclamation icon.
+    </div>
+  </div>
+
+  <!-- ─── SECTION C: TOP 3 PRIORITIES ─── -->
+  <div class="report-section">
+    <div class="section-eyebrow">Where to focus</div>
+    <div class="section-heading">Your top 3 growth priorities.</div>
+    <div class="section-intro">These are ranked by impact — the highest-leverage moves your agency can make right now. Each one includes what the gap is, why it matters, and a directional recommendation.</div>
+
+    <div class="priorities-list">
+      <div class="priority-item">
+        <div class="priority-num">01</div>
+        <div class="priority-content">
+          <div class="priority-title">Rebuild your positioning around the problem you solve — not the services you offer</div>
+          <div class="priority-what">Your website, pitch materials, and LinkedIn presence all describe capabilities. None of them lead with the specific client problem you're uniquely equipped to solve. Until that changes, every other growth lever — referrals, outbound, thought leadership — is operating at reduced effectiveness. This is the root cause of most of the gaps in your diagnostic.</div>
+          <div class="priority-tags">
+            <span class="ptag ptag-why">Why: affects 4 of 6 domains</span>
+            <span class="ptag ptag-dir">Direction: start with your positioning statement and case study rewrites</span>
+          </div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">02</div>
+        <div class="priority-content">
+          <div class="priority-title">Build a documented growth plan with a quarterly cadence and pipeline infrastructure</div>
+          <div class="priority-what">You currently have no documented growth plan and no CRM in active use. Growth is happening reactively — when opportunities arrive, not because you've built a system to generate them. A documented plan with quarterly priorities and a basic pipeline discipline would immediately change the shape of your new business pipeline.</div>
+          <div class="priority-tags">
+            <span class="ptag ptag-why">Why: Growth Strategy scored 13 — lowest domain</span>
+            <span class="ptag ptag-dir">Direction: growth plan first, CRM implementation second</span>
+          </div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">03</div>
+        <div class="priority-content">
+          <div class="priority-title">Activate your existing client relationships as a structured organic growth program</div>
+          <div class="priority-what">Less than 10% of your new revenue in the last 12 months came from existing clients. Given your retention rate and the relationship quality your team has built, this is a significant missed opportunity. Quarterly account planning conversations — even informal ones — would surface expansion opportunities that are currently going unnoticed.</div>
+          <div class="priority-tags">
+            <span class="ptag ptag-why">Why: highest-margin revenue available to you right now</span>
+            <span class="ptag ptag-dir">Direction: introduce structured account reviews for top 5 clients</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="anno-block" style="margin-top:1.5rem">
+      <strong>Priorities — developer notes</strong>
+      Three items, always exactly three, ranked by impact score calculated by the scoring engine. Title, body, and tags are all AI-generated from Prompt D. The "Why" tag references a specific data point from the agency's answers. The "Direction" tag is a one-line recommendation. Both tags are short — max 10 words each. Numbers are decorative (large serif, light color). No expand/collapse — all content visible by default.
+    </div>
+  </div>
+
+  <!-- ─── SECTION D: WHAT'S WORKING ─── -->
+  <div class="report-section">
+    <div class="section-eyebrow">What's working</div>
+    <div class="section-heading">Genuine strengths to build from.</div>
+    <div class="section-intro">These aren't flattery — they're real assets surfaced by the data. Growth strategy built on what's already working moves faster than strategy built from scratch.</div>
+
+    <div class="strengths-grid">
+      <div class="strength-card">
+        <div class="strength-icon"></div>
+        <div class="strength-title">Strong team foundation</div>
+        <div class="strength-body">High retention, real delivery capacity, and a team that's genuinely bought into growth. This is the platform everything else gets built on.</div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon"></div>
+        <div class="strength-title">Competitive win rate</div>
+        <div class="strength-body">A 31% close rate tells us the pitch approach is working. The constraint isn't conversion — it's volume of opportunities entering the pipeline.</div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon"></div>
+        <div class="strength-title">Financial stability</div>
+        <div class="strength-body">Steady revenue and 90-day visibility give you the stability to invest in growth infrastructure rather than react to cash flow pressure.</div>
+      </div>
+    </div>
+
+    <div class="anno-block" style="margin-top:1.5rem">
+      <strong>Strengths — developer notes</strong>
+      1–3 cards, always at least one. AI-generated from Prompt D — genuine data-backed strengths only, no generic encouragement. Yellow square icon is decorative/placeholder — designer to replace with appropriate iconography or remove. Card background is off-white, no colored border (intentionally neutral — these are positive, not urgent).
+    </div>
+  </div>
+
+  <!-- ─── SECTION E: CTA ─── -->
+  <div class="cta-band">
+    <div>
+      <div class="cta-label">Your next step</div>
+      <div class="cta-heading">Get your custom growth roadmap.</div>
+      <div class="cta-sub">Your SIGNAL score is the starting point. The roadmap is where it becomes a plan. Book a 30-minute call with a Team Uncommon growth strategist — we'll walk through your results and show you exactly where to focus first.</div>
+    </div>
+    <a href="file:///Users/matthewanderson/Downloads/signal_report_wireframe_1.html#" class="cta-btn">Book your roadmap call →</a>
+  </div>
+
+  <div class="anno-block" style="border-radius:0;border-left:none;border-right:none;border-top:none;border-bottom:none;background:#F0F7FF;border-bottom:1px solid var(--border)">
+    <strong>CTA band — developer notes</strong>
+    Dark band, always full-width, always the last section before the footer. Button links to Calendly (or equivalent) — URL configured in CMS. On mobile, stacks vertically with button below copy. This section is identical for Full Diagnostic and Quick Read reports, except Quick Read gets the upgrade banner below it (see next section).
+  </div>
+
+  <!-- ─── SECTION F: UPGRADE BANNER (QUICK READ ONLY) ─── -->
+  <div class="upgrade-banner">
+    <div class="upgrade-text">
+      <div class="upgrade-heading">Want more depth? Your Quick Read is a starting point — not the full picture.</div>
+      <div class="upgrade-body">We've saved all your answers. The Full Diagnostic takes 18 more minutes and gives us significantly more to work with when building your roadmap. No re-entry required.</div>
+    </div>
+    <a href="file:///Users/matthewanderson/Downloads/signal_report_wireframe_1.html#" class="upgrade-btn">Complete Full Diagnostic →</a>
+  </div>
+
+  <div class="anno-block" style="border-radius:0;border-left:none;border-right:none">
+    <strong>Upgrade banner — developer notes</strong>
+    This section appears ONLY on Quick Read reports. Hidden on Full Diagnostic reports. Blue accent styling to distinguish from the CTA band above. Button triggers the assessment flow with pre-loaded answers from the Quick Read session (session must persist for minimum 72 hours per spec). If the session has expired, button text changes to "Restart Full Diagnostic" and clears pre-loaded answers.
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<hr class="section-divider" data-label="Report page ends">
+
+<!-- FOOTER BRIEF NOTES -->
+<div class="anno-block" style="margin-top:2rem">
+  <strong>Report page — global developer notes</strong>
+  The report lives at a unique URL: uncommon.team/report/[uuid]. Each submission generates one URL. The page is publicly accessible (no login) but obscure by URL. The Team Uncommon dashboard lists all submissions with agency name, date, score, tier, path taken, and whether the CTA was clicked. Report page must be mobile-responsive. Print stylesheet recommended — leadership teams may want to print. All AI-generated copy blocks are stored in the database alongside the scores so the report can be regenerated if needed without re-running the AI prompts.
+</div>
+
+<div style="margin-top:1.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+  <div class="anno-block" style="margin-top:0">
+    <strong>Fonts</strong>
+    Instrument Serif (headings, score numbers, decorative numerals). DM Sans (all body copy, labels, UI). Match landing page exactly.
+  </div>
+  <div class="anno-block" style="margin-top:0">
+    <strong>Tier color system</strong>
+    Truly Uncommon: #2D7D46 &nbsp;·&nbsp; Slightly Ahead: #4A90D9 &nbsp;·&nbsp; Getting There: #F0C040 &nbsp;·&nbsp; Optimizations Needed: #D97B3A &nbsp;·&nbsp; Below Standard: #E8473F. Applied to: domain card top borders, bar fills, tier labels.
+  </div>
+  <div class="anno-block" style="margin-top:0">
+    <strong>CRM trigger</strong>
+    On report page load, fire webhook to CRM with: agency name, email, composite score, tier, domain scores, path taken, top 3 priority labels, CTA click (tracked separately via button event). Flag any inconsistency detections as boolean fields.
+  </div>
+</div>
+
+</div>
+
+<script src="./index_files/chart.umd.min.js"></script>
+<script>
+function showChart(type, btn) {
+  document.querySelectorAll('.chart-panel').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + type).classList.add('visible');
+  btn.classList.add('active');
+}
+
+const ctx = document.getElementById('radarChart');
+if (ctx) {
+  new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: ['Positioning', 'Growth Strategy', 'New Business', 'Financial Health', 'Thought Leadership', 'Team Health'],
+      datasets: [{
+        data: [38, 13, 52, 61, 44, 75],
+        backgroundColor: 'rgba(240,192,64,0.15)',
+        borderColor: '#F0C040',
+        borderWidth: 2,
+        pointBackgroundColor: '#F0C040',
+        pointRadius: 4,
+        pointHoverRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        r: {
+          min: 0, max: 100,
+          ticks: { stepSize: 25, font: { size: 10 }, color: '#888780', backdropColor: 'transparent' },
+          grid: { color: 'rgba(17,17,17,0.08)' },
+          angleLines: { color: 'rgba(17,17,17,0.08)' },
+          pointLabels: { font: { size: 11, family: 'DM Sans' }, color: '#444444' }
+        }
+      }
+    }
+  });
+}
+</script>
+
+
+</body></html>
